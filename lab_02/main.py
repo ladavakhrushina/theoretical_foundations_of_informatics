@@ -81,6 +81,7 @@ def load_orders(file):
 def full_cost(order):
     '''возвращает полную стоимость заказа'''
     return order["price"] * order["quantity"]
+assert full_cost({"price": 100, "quantity": 2}) == 200
 
 
 def cost_category(cost):
@@ -139,6 +140,7 @@ def find_by_name(orders, name):
 def large_orders(orders):
     '''возвращает крупные заказы'''
     return [order for order in orders if cost_category(full_cost(order)) == 'Крупный']
+assert large_orders([{"price": 100, "quantity": 1}]) == []
 
 
 def category_statistics(orders):
@@ -371,11 +373,10 @@ def main_programm():
                 print(f'Покупатели с наибольшей суммой заказа: {overall_statistics(orders)["top_buyers"]}')
             else:
                 print('Заказы не найдены')
-            
 
         elif choice == '9':
             save_report(orders, errors)
-            print('\033[31mЗОтчёт сохранён\033[0m\n')
+            print('\033[31mОтчёт сохранён\033[0m\n')
 
         elif choice == '0':
             print('\n\033[31mПрограмма завершена\033[0m\n')
