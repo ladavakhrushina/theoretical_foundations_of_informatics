@@ -1,0 +1,23 @@
+@startuml diagram
+skinparam shadowing false
+
+class "Материал" as Material
+class "Заявка" as Applic
+class "Позиция заявки" as ApplicItem
+class "Заказ" as Order
+class "Позиция заказа" as OrderItem
+class "Поставщик" as Postavschik
+class "Поставка" as Postavka
+class "Позиция поставки" as PostavkaItem
+
+
+ApplicItem "0..*" -- "1" Material : состоит из
+OrderItem "0.*" -- "1" Material : состоит из
+PostavkaItem "0..*" -- "1" Material : состоит из
+Order "1" *-- "1..*" OrderItem : содержит
+Applic "1" *-- "1..*" ApplicItem : содержит 
+Postavka "1" *-- "1..*" PostavkaItem : содержит 
+Applic "1" -- "0..1" Order : основание для
+Order "1" -- "1..*" Postavka : включает
+Postavschik "1" -- "0..*" Order : получает
+@enduml
